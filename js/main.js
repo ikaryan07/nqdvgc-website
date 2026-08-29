@@ -317,6 +317,23 @@ document.addEventListener('DOMContentLoaded', () => {
         table.style.display = 'none';
       }
     });
+
+    // Drop month links that now point at a hidden section, so the jump nav never
+    // offers a month that has already been played.
+    var monthLinks = document.querySelectorAll('.month-jump a[href^="#month-"]');
+    var remaining = 0;
+    monthLinks.forEach(function(link) {
+      var target = document.getElementById(link.getAttribute('href').slice(1));
+      if (!target || target.style.display === 'none') {
+        link.style.display = 'none';
+      } else {
+        remaining++;
+      }
+    });
+    if (monthLinks.length && remaining === 0) {
+      var nav = document.querySelector('.month-jump');
+      if (nav) nav.style.display = 'none';
+    }
   })();
 
   // Smooth scroll for anchor links on same page
