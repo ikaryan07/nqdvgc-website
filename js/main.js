@@ -300,13 +300,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (d < todayStr) el.style.display = 'none';
     });
 
-    var visibleCards = [];
-    document.querySelectorAll('.ev-card[data-date]').forEach(function(el) {
-      if (el.style.display !== 'none') visibleCards.push(el);
+    // Each list caps how many cards it shows, so a page can hold a whole month of
+    // rounds and still look the same, bringing the next one forward as each is
+    // played instead of running empty once the first few are behind us.
+    document.querySelectorAll('.events-list').forEach(function(list) {
+      var max = parseInt(list.getAttribute('data-max'), 10) || 5;
+      var shown = 0;
+      list.querySelectorAll('.ev-card[data-date]').forEach(function(el) {
+        if (el.style.display === 'none') return;
+        if (shown < max) shown++;
+        else el.style.display = 'none';
+      });
     });
-    for (var i = 5; i < visibleCards.length; i++) {
-      visibleCards[i].style.display = 'none';
-    }
 
     document.querySelectorAll('.schedule-month').forEach(function(heading) {
       var table = heading.nextElementSibling;
